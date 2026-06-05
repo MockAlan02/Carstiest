@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:14.23
+    restart: always
+    ports:
+      - 5433:5432
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: auction
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
